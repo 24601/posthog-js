@@ -38,7 +38,7 @@ export class SentryIntegration implements Integration {
                 if (_posthog.sessionRecordingStarted()) {
                     event.tags['PostHog Recording URL'] =
                         host +
-                        '/recordings/#sessionRecordingId=' +
+                        '/recordings/' +
                         _posthog.sessionManager.checkAndGetSessionAndWindowId(true).sessionId
                 }
                 const exceptions = event.exception?.values || []
